@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="pulse" aria-hidden="true"></span><span class="brand-name">TOKEN&nbsp;RADAR</span></div>
+  <div class="top-meta" id="meta"><span>loading the snapshot…</span></div>
+</header>
+<main class="shell">
+  <section class="lede">
+    <div>
+      <h1>Which protocol&rsquo;s token would be worth the most?</h1>
+      <p class="lede-text">Two hundred protocols that record no token yet, ranked by what a token would be worth if the protocol&rsquo;s record stayed as it is. Every row carries the steps to farm it. This radar does not predict whether or when a token is issued — it prices the launch as if it happened today.</p>
+      <p class="lede-note">Say a protocol <em>records</em> no token, never that it has none: DefiLlama&rsquo;s record is not proof, and a protocol on this board may still hold a token its record does not carry.</p>
+    </div>
+    <aside class="model" id="model" aria-label="How the value is computed"></aside>
+  </section>
+
+  <section class="controls" aria-label="Filter the board">
+    <label class="ctl">Search
+      <input id="q" type="search" placeholder="name or slug…" autocomplete="off">
+    </label>
+    <label class="ctl">Category
+      <select id="cat"><option value="">All categories</option></select>
+    </label>
+    <label class="ctl">Chain
+      <select id="chain"><option value="">All chains</option></select>
+    </label>
+    <label class="ctl">Scope
+      <select id="scope">
+        <option value="">Whole board</option>
+        <option value="watchlist">Watchlist only</option>
+        <option value="off-list">Off the watchlist</option>
+        <option value="versioned-tail">Versioned tail</option>
+      </select>
+    </label>
+    <label class="ctl">Token status
+      <select id="token">
+        <option value="">Pre-token only</option>
+        <option value="live">Show live comparables</option>
+      </select>
+    </label>
+    <p class="count" id="count"></p>
+  </section>
+
+  <section class="board-wrap" aria-label="Ranked board">
+    <table id="board">
+      <thead>
+        <tr>
+          <th data-sort="rank" aria-sort="ascending">#</th>
+          <th data-sort="name">Protocol</th>
+          <th data-sort="category">Category</th>
+          <th data-sort="chains">Chains</th>
+          <th data-sort="tvl_usd" class="num">TVL</th>
+          <th data-sort="change_7d" class="num">7d</th>
+          <th data-sort="age_days" class="num">Age</th>
+          <th data-sort="implied_value_usd" class="num">Implied value</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="board-foot" id="boardFoot"></p>
+  </section>
+
+  <section class="detail" id="detail" aria-label="Protocol detail"></section>
+
+  <section class="live" id="live" aria-label="Live comparables" hidden>
+    <h2>Already trading — where the multiple comes from</h2>
+    <p class="live-text">These protocols already have a token, so they never enter the ranked board. Their market-cap / TVL ratios are the comparables: the board&rsquo;s multiple is the median of the ones at or above the $50M floor.</p>
+    <table id="liveTable">
+      <thead>
+        <tr><th>Protocol</th><th class="num">TVL</th><th class="num">Market cap</th><th class="num">MC / TVL</th></tr>
+      </thead>
+      <tbody id="liveRows"></tbody>
+    </table>
+  </section>
+
+  <footer class="foot">
+    <p>Data: DefiLlama protocols, fetched 2026-11-14. Snapshot as of <span id="asOf"></span>. Nothing here is financial advice; implied values are this radar&rsquo;s own claim, computed from the snapshot&rsquo;s figures alone.</p>
+    <p>Method: implied value = TVL &times; median MC/TVL of token-bearing protocols at or above the floor &times; 0.5 pre-token haircut &times; growth multiplier &times; patience multiplier. See the model card above for the numbers this run used.</p>
+  </footer>
+</main>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
